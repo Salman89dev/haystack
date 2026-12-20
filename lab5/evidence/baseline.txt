@@ -1,0 +1,6 @@
+Haystack: 2.18.0
+Source: /workspace/scratch/5f5c6c518144/lab_work/Lab05/haystack/haystack/__init__.py
+Written documents: 3
+Query scientific computing, top_k=1: [('d1', 2.1561)]
+Query Python, wildlife filter: [('d3', 0.5747)]
+Both functional checks passed.

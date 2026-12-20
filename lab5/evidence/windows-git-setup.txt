@@ -1,0 +1,8 @@
+Windows PowerShell evidence (student-provided screenshots, 20 December 2026)
+Git version: 2.53.0.windows.1
+Origin: https://github.com/Salman89dev/haystack.git
+Clone completed successfully.
+Branch created: semester-investigation from v2.18.0
+Git rev-parse HEAD: 06f4726c318ea01127e624794b08faa93f0878f5
+Push result: [new branch] semester-investigation -> semester-investigation
+Local branch set up to track origin/semester-investigation.

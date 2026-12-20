@@ -1,0 +1,20 @@
+Cloning into 'haystack'...
+warning: refs/tags/v2.18.0 ea8c0ab9229a3fa22896c7c30ff8416ece961c39 is not a commit!
+Note: switching to '06f4726c318ea01127e624794b08faa93f0878f5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+06f4726c318ea01127e624794b08faa93f0878f5
