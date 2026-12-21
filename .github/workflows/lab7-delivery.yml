@@ -1,0 +1,43 @@
+name: Lab7 - Delivery and behavior
+
+on:
+  push:
+    branches:
+      - lab7-delivery
+    paths:
+      - 'lab7/**'
+      - '.github/workflows/lab7-delivery.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  delivery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HAYSTACK_TELEMETRY_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install checked-out Haystack
+        run: |
+          mkdir -p lab7-reports
+          git rev-parse HEAD | tee lab7-reports/checkout.txt
+          python --version | tee lab7-reports/python.txt
+          python -m pip install -e .
+          python -m pip check
+          python -m pip freeze > lab7-reports/dependencies.txt
+      - name: Verify help-desk search behavior
+        shell: bash
+        run: |
+          set -o pipefail
+          python lab7/check_delivery.py 2>&1 | tee lab7-reports/behavior.txt
+      - name: Preserve delivery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab7-delivery-report
+          path: lab7-reports/
