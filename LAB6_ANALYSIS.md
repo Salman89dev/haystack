@@ -98,7 +98,7 @@ The before and after regression output files match exactly. The same is true of 
 
 **Completed template location:** [LAB6_ANALYSIS.md](https://github.com/Salman89dev/haystack/blob/semester-investigation/LAB6_ANALYSIS.md).
 
-**Template/report commit link:** REPORT_COMMIT_URL
+**Template/report commit link:** https://github.com/Salman89dev/haystack/commit/4f111e971af5f43ea61d1e6f0a081d320ceb7b83
 
 **Evidence preservation:** Both GitHub runs are linked above. Their downloaded artifacts (Ruff JSON, regression output, scope-specific duplication results, dependencies and Lab 5 check output) are retained for the final lab submission. Essential figures are recorded in the comparison table because workflow artifacts may expire.
 
