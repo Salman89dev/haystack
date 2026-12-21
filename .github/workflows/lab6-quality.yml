@@ -1,0 +1,59 @@
+name: Lab6 - Maintainability and regression
+
+on:
+  push:
+    branches:
+      - semester-investigation
+      - 'lab6-*'
+    paths:
+      - '.github/workflows/lab6-quality.yml'
+      - 'lab6/**'
+      - 'haystack/document_stores/in_memory/**'
+      - 'haystack/components/retrievers/in_memory/**'
+      - 'pyproject.toml'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HAYSTACK_TELEMETRY_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record revision and install pinned analyzer and checked-out project
+        run: |
+          git rev-parse HEAD
+          python --version
+          python -m pip install 'ruff==0.14.4' -e .
+          python -m pip check
+          ruff --version
+          mkdir -p lab6-reports
+          python -m pip freeze > lab6-reports/dependencies.txt
+      - name: Scoped static analysis
+        shell: bash
+        run: |
+          status=0
+          ruff check --isolated haystack/document_stores/in_memory/document_store.py haystack/components/retrievers/in_memory/bm25_retriever.py --select C901,PLR0912,PLR0913,PLR0915 --output-format json > lab6-reports/ruff.json || status=$?
+          cat lab6-reports/ruff.json
+          echo "Ruff exit status: $status (1 means existing findings)"
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+          python lab6/inspect_scoring.py | tee lab6-reports/scoring-duplication.txt
+      - name: Check existing Lab 5 functionality and three BM25 algorithms
+        shell: bash
+        run: |
+          python lab5/explore_bm25.py | tee lab6-reports/lab5-baseline.txt
+          python lab6/check_bm25.py | tee lab6-reports/bm25-regression.txt
+      - name: Preserve reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab6-quality-report
+          path: lab6-reports/
+          if-no-files-found: warn
+          retention-days: 30
