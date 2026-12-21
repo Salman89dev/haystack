@@ -10,6 +10,6 @@ def search_knowledge(documents: list[Document], query: str, top_k: int = 1) -> l
     try:
         store.write_documents(documents)
         retriever = InMemoryBM25Retriever(document_store=store)
-        return retriever.run(query=query, top_k=top_k)["documents"]
+        return retriever.run(query=query, top_k=top_k, filters={"field": "meta.status", "operator": "==", "value": "active"})["documents"]
     finally:
         store.shutdown()
