@@ -11,7 +11,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, Literal, Optional
+from typing import Any, Callable, Iterable, Literal, Optional
 
 import numpy as np
 
@@ -189,6 +189,28 @@ class InMemoryDocumentStore:
         text = text.lower()
         return self.tokenizer(text)
 
+    def _score_bm25_documents(
+        self,
+        documents: list[Document],
+        idf: dict[str, float],
+        compute_tf: Callable[[str, dict[str, int], int], float],
+    ) -> list[tuple[Document, float]]:
+        """Accumulate document scores using the selected BM25 term-frequency formula."""
+        bm25_attr = {doc.id: self._bm25_attr[doc.id] for doc in documents}
+
+        ret = []
+        for doc in documents:
+            doc_stats = bm25_attr[doc.id]
+            freq = doc_stats.freq_token
+            doc_len = doc_stats.doc_len
+
+            score = 0.0
+            for tok in idf.keys():  # pylint: disable=consider-using-dict-items
+                score += idf[tok] * compute_tf(tok, freq, doc_len)
+            ret.append((doc, score))
+
+        return ret
+
     def _score_bm25l(self, query: str, documents: list[Document]) -> list[tuple[Document, float]]:
         """
         Calculate BM25L scores for the given query and filtered documents.
@@ -221,20 +243,7 @@ class InMemoryDocumentStore:
             return (1.0 + k) * (ctd + delta) / (k + ctd + delta)
 
         idf = _compute_idf(self._tokenize_bm25(query))
-        bm25_attr = {doc.id: self._bm25_attr[doc.id] for doc in documents}
-
-        ret = []
-        for doc in documents:
-            doc_stats = bm25_attr[doc.id]
-            freq = doc_stats.freq_token
-            doc_len = doc_stats.doc_len
-
-            score = 0.0
-            for tok in idf.keys():  # pylint: disable=consider-using-dict-items
-                score += idf[tok] * _compute_tf(tok, freq, doc_len)
-            ret.append((doc, score))
-
-        return ret
+        return self._score_bm25_documents(documents, idf, _compute_tf)
 
     def _score_bm25okapi(self, query: str, documents: list[Document]) -> list[tuple[Document, float]]:
         """
@@ -279,20 +288,7 @@ class InMemoryDocumentStore:
             return freq_term * (1.0 + k) / freq_norm
 
         idf = _compute_idf(self._tokenize_bm25(query))
-        bm25_attr = {doc.id: self._bm25_attr[doc.id] for doc in documents}
-
-        ret = []
-        for doc in documents:
-            doc_stats = bm25_attr[doc.id]
-            freq = doc_stats.freq_token
-            doc_len = doc_stats.doc_len
-
-            score = 0.0
-            for tok in idf.keys():
-                score += idf[tok] * _compute_tf(tok, freq, doc_len)
-            ret.append((doc, score))
-
-        return ret
+        return self._score_bm25_documents(documents, idf, _compute_tf)
 
     def _score_bm25plus(self, query: str, documents: list[Document]) -> list[tuple[Document, float]]:
         """
@@ -329,20 +325,7 @@ class InMemoryDocumentStore:
             return freq_term * (1.0 + k) / (freq_term + freq_damp) + delta
 
         idf = _compute_idf(self._tokenize_bm25(query))
-        bm25_attr = {doc.id: self._bm25_attr[doc.id] for doc in documents}
-
-        ret = []
-        for doc in documents:
-            doc_stats = bm25_attr[doc.id]
-            freq = doc_stats.freq_token
-            doc_len = doc_stats.doc_len
-
-            score = 0.0
-            for tok in idf.keys():  # pylint: disable=consider-using-dict-items
-                score += idf[tok] * _compute_tf(tok, freq, doc_len)
-            ret.append((doc, score))
-
-        return ret
+        return self._score_bm25_documents(documents, idf, _compute_tf)
 
     def to_dict(self) -> dict[str, Any]:
         """
