@@ -67,7 +67,7 @@ retriever.run(query=query, top_k=top_k,
 
 The next commit updated only the expected contract. The unchanged script then checked the new password ID, the active status of the results, explicit rejection of the old password result, and the original VPN/top-k invariant. Run #3 passed. This is an intentional change in an observable application behavior, not a change to the test data or an unrelated test fix.
 
-**Unexpected failures:** None observed. Run #2 was deliberately challenged with the old expectation, not an installation problem. The GitHub artifacts from all three runs preserve the exact checkout, Python version, installed dependency versions and behavior output. The baseline and final dependency lists match apart from the editable project's revision.
+**Unexpected failures:** The dedicated Lab 7 runs had no unexpected failures. The inherited Check Release Notes workflow failed because a release note was missing: https://github.com/Salman89dev/haystack/actions/runs/50930603261. This was separate from the successful delivery verification. Run #2 was deliberately challenged with the old expectation, not an installation problem. The GitHub artifacts from all three runs preserve the exact checkout, Python version, installed dependency versions and behavior output. The baseline and final dependency lists match apart from the editable project's revision.
 
 ## 4. Engineering judgment and submission
 
@@ -81,8 +81,8 @@ The next commit updated only the expected contract. The unchanged script then ch
 
 | GitHub evidence | Link |
 |---|---|
-| Lab #7 pull request within the fork | PR_LINK_PENDING |
-| Merged commit on semester-investigation | MERGE_LINK_PENDING |
+| Lab #7 pull request within the fork | https://github.com/Salman89dev/haystack/pull/1 |
+| Merged commit on semester-investigation | https://github.com/Salman89dev/haystack/commit/dd7dc5a83f353e6607d3c91aff4dce6ae0cdfb56 |
 | Final analysis on merged branch | [LAB7_ANALYSIS.md](https://github.com/Salman89dev/haystack/blob/semester-investigation/LAB7_ANALYSIS.md) |
 | Muhammad Salman — baseline pipeline and case | [Baseline commit](https://github.com/Salman89dev/haystack/commit/2deb576a16862fdd83f0d390a095a58e2690484d) |
 | Muhammad Salman — behavior change | [Filter commit](https://github.com/Salman89dev/haystack/commit/0413e0284c93e4a5dbb87b23d4006dc889d147a4) |
