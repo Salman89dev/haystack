@@ -1,0 +1,23 @@
+{
+  "repository": "deepset-ai/haystack",
+  "query": "merged:2025-01-01..2025-12-31 sort:created-desc",
+  "retrieved_utc": "2026-12-23T21:27:28.928897+00:00",
+  "returned": 100,
+  "excluded": [],
+  "returned_order_created_desc": true,
+  "n": 100,
+  "integration_hours": {
+    "min": 0.03722222222222222,
+    "q1": 0.23083333333333333,
+    "median": 1.4677777777777776,
+    "q3": 24.005902777777777,
+    "iqr": 23.775069444444444,
+    "max": 334.4791666666667
+  },
+  "changed_lines": {
+    "min": 1,
+    "median": 41.5,
+    "max": 84879
+  },
+  "spearman_rho": 0.11026177124291973
+}

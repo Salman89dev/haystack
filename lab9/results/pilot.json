@@ -1,0 +1,53 @@
+[
+  {
+    "pr": 10291,
+    "record": {
+      "pr": 10291,
+      "title": "docs: adding `EmbeddingBasedDocumentSplitter` docs to docusaurus",
+      "url": "https://github.com/deepset-ai/haystack/pull/10291",
+      "created_at": "2025-12-30T14:09:29Z",
+      "merged_at": "2025-12-30T16:45:09Z",
+      "additions": 99,
+      "deletions": 0,
+      "changed_lines": 99,
+      "changed_files": 2,
+      "base": "main",
+      "integration_hours": 2.5944444444444446
+    },
+    "timestamp_and_line_counts_match": true
+  },
+  {
+    "pr": 10290,
+    "record": {
+      "pr": 10290,
+      "title": "docs: sync Haystack Experimental API reference on Docusaurus",
+      "url": "https://github.com/deepset-ai/haystack/pull/10290",
+      "created_at": "2025-12-30T13:51:29Z",
+      "merged_at": "2025-12-30T13:54:43Z",
+      "additions": 1265,
+      "deletions": 2905,
+      "changed_lines": 4170,
+      "changed_files": 35,
+      "base": "main",
+      "integration_hours": 0.05388888888888889
+    },
+    "timestamp_and_line_counts_match": true
+  },
+  {
+    "pr": 10289,
+    "record": {
+      "pr": 10289,
+      "title": "docs: sync Core Integrations API reference (astra) on Docusaurus",
+      "url": "https://github.com/deepset-ai/haystack/pull/10289",
+      "created_at": "2025-12-30T11:12:11Z",
+      "merged_at": "2025-12-30T11:32:49Z",
+      "additions": 300,
+      "deletions": 80,
+      "changed_lines": 380,
+      "changed_files": 5,
+      "base": "main",
+      "integration_hours": 0.3438888888888889
+    },
+    "timestamp_and_line_counts_match": true
+  }
+]

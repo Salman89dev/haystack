@@ -1,0 +1,57 @@
+[
+  {
+    "group": "fastest",
+    "pr": 10273,
+    "url": "https://github.com/deepset-ai/haystack/pull/10273",
+    "title": "docs: sync Haystack API reference on Docusaurus",
+    "integration_hours": 0.03722222222222222,
+    "changed_lines": 1,
+    "comments": 1,
+    "review_comments": 0,
+    "commits": 1,
+    "labels": []
+  },
+  {
+    "group": "fastest",
+    "pr": 10174,
+    "url": "https://github.com/deepset-ai/haystack/pull/10174",
+    "title": "docs: update docusaurus config to track analytics",
+    "integration_hours": 0.04638888888888889,
+    "changed_lines": 4,
+    "comments": 1,
+    "review_comments": 0,
+    "commits": 1,
+    "labels": []
+  },
+  {
+    "group": "slowest",
+    "pr": 10176,
+    "url": "https://github.com/deepset-ai/haystack/pull/10176",
+    "title": "feat: Update HuggingFaceLocalChatGenerator default model to Qwen/Qwen3-0.6B",
+    "integration_hours": 213.2525,
+    "changed_lines": 63,
+    "comments": 2,
+    "review_comments": 5,
+    "commits": 12,
+    "labels": [
+      "type:documentation",
+      "topic:tests",
+      "ignore-for-release-notes"
+    ]
+  },
+  {
+    "group": "slowest",
+    "pr": 10156,
+    "url": "https://github.com/deepset-ai/haystack/pull/10156",
+    "title": "chore: Update code snippets in docs (audio and builders components)",
+    "integration_hours": 334.4791666666667,
+    "changed_lines": 56,
+    "comments": 8,
+    "review_comments": 17,
+    "commits": 10,
+    "labels": [
+      "type:documentation",
+      "ignore-for-release-notes"
+    ]
+  }
+]
