@@ -47,7 +47,7 @@ BM25L recovered every judged relevant document in the top ten for 228 queries; B
 
 **One meaningful difference:** For test query ID 1245, BM25L missed its judged relevant document (ID 7662395), while BM25Okapi returned it at rank 8 (recall 1.0, reciprocal rank 0.125). The reverse also occurs: query 768 had its judged document (ID 6421792) at rank 5 in BM25L but not in Okapi's top ten. These are examples from the actual per-query output, not synthetic cases.
 
-**Verification:** All 600 ranking records were cross-checked against the downloaded test qrels. Recomputed recall, reciprocal rank, hit counts and macro means match the GitHub summary; IDs were valid, and rankings contained no duplicates and at most ten entries. The initial local feasibility experiment produced identical per-query output. No execution issue occurred in the dedicated Lab 8 run.
+**Verification:** All 600 ranking records were cross-checked against the downloaded test qrels. Recomputed recall, reciprocal rank, hit counts and macro means match the GitHub summary; IDs were valid, and rankings contained no duplicates and at most ten entries. The initial local feasibility experiment produced identical per-query output. No execution issue occurred in the dedicated Lab 8 run. The separate inherited release-notes check failed because a release note was missing: https://github.com/Salman89dev/haystack/actions/runs/51371598542.
 
 ## 4. Interpretation and engineering decision
 
@@ -64,8 +64,8 @@ BM25L recovered every judged relevant document in the top ten for 228 queries; B
 | Item | Link / contribution |
 |---|---|
 | Final LAB8_ANALYSIS.md | [Merged branch report](https://github.com/Salman89dev/haystack/blob/semester-investigation/LAB8_ANALYSIS.md) |
-| Pull request URL | PR_LINK_PENDING |
-| Merged-commit URL | MERGE_LINK_PENDING |
+| Pull request URL | https://github.com/Salman89dev/haystack/pull/2 |
+| Merged-commit URL | https://github.com/Salman89dev/haystack/commit/93bc808601b61e6cdb4ab814c8c6a19d6e9b0cf7 |
 | Muhammad Salman — meaningful contribution | [Evaluation script, workflow and initial record commit](https://github.com/Salman89dev/haystack/commit/0fa0a44567b411bca811ad9ee03cd800a19b413c) |
 | LLM assistance | ChatGPT helped draft the evaluation script, workflow and investigation record, and assisted in independently recomputing the per-query metrics from the artifact and test qrels. I committed and pushed the evaluation, obtained the GitHub Actions results under my account, and the reported numbers are from the actual run. |
 
