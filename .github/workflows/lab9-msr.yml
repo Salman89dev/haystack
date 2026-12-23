@@ -1,0 +1,41 @@
+name: Lab9 - PR size and integration duration
+
+on:
+  push:
+    branches:
+      - semester-investigation
+    paths:
+      - 'lab9/pr_mining.py'
+      - '.github/workflows/lab9-msr.yml'
+      - 'lab9/PROTOCOL.md'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect and analyze upstream pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p lab9-reports
+          git rev-parse HEAD | tee lab9-reports/checkout.txt
+          python --version | tee lab9-reports/python.txt
+          gh --version | tee lab9-reports/gh-version.txt
+          python lab9/pr_mining.py --out lab9-reports 2>&1 | tee lab9-reports/study.log
+      - name: Preserve empirical evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab9-pr-study
+          path: lab9-reports/
